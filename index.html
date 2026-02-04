@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine</title>
+  <style>
+    body {
+      text-align: center;
+      background: pink;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 3em;
+      color: #ff1a75;
+      z-index: 1;
+    }
+
+    h2 {
+      font-size: 2em;
+      color: #ff4da6;
+      margin-bottom: 40px;
+      z-index: 1;
+    }
+
+    p {
+      font-size: 1.5em;
+      color: #ff1a75;
+      margin-top: 20px;
+      line-height: 1.6;
+      max-width: 600px;
+      z-index: 1;
+      position: relative;
+    }
+
+    button {
+      font-size: 24px;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+      z-index: 1;
+    }
+
+    #yes {
+      background: #ff4da6;
+      color: white;
+    }
+
+    #yes:hover {
+      transform: scale(1.1);
+      background: #ff1a75;
+    }
+
+    #no {
+      background: #fff;
+      color: #ff1a75;
+      position: absolute;
+    }
+
+    #no:hover {
+      transform: scale(1.1);
+    }
+
+    /* Floating hearts animation */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(-45deg);
+      left: 50%;
+      bottom: 0;
+      z-index: 0;
+      animation: floatUp 5s linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      top: 0;
+      left: 10px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateX(0) translateY(0) rotate(-45deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(calc(-50px + 100px * var(--randomX))) translateY(-100vh) rotate(-45deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>❤️ Carol ❤️</h1>
+  <h2>Can you be my Valentine? 💖</h2>
+
+  <button id="yes" onclick="yes()">Yes ❤️</button>
+  <button id="no" onclick="move()">No 💔</button>
+
+  <script>
+    function move() {
+      let noButton = document.getElementById("no");
+      let x = Math.random() * (window.innerWidth - noButton.offsetWidth - 20);
+      let y = Math.random() * (window.innerHeight - noButton.offsetHeight - 20);
+      noButton.style.left = x + "px";
+      noButton.style.top = y + "px";
+    }
+
+    function yes() {
+      document.body.innerHTML = `
+        <h1>YAY!!! 🥰</h1>
+        <p>
+          Just wanted to let you know how much I’m looking forward to Valentine’s Day.<br>
+          Having an amazing lady like you by my side means the world to me.<br>
+          I’m honestly so glad you said yes I’m a very happy man right now! 💕
+        </p>
+      `;
+      createHearts();
+    }
+
+    document.getElementById("no").addEventListener("mouseover", move);
+
+    // Function to create floating hearts
+    function createHearts() {
+      for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.setProperty('--randomX', Math.random());
+        heart.style.animationDuration = 3 + Math.random() * 2 + "s";
+        heart.style.animationDelay = Math.random() * 2 + "s";
+        document.body.appendChild(heart);
+
+        // Remove heart after animation
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
